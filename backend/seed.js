@@ -1,5 +1,5 @@
 const mysql = require("mysql2");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 
 const db = mysql.createConnection({
   host: "127.0.0.1",

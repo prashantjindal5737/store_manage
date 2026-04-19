@@ -1,5 +1,5 @@
 ﻿const db = require("../config/db");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 
 exports.createUser = (req, res) => {
   const { name, email, password, address, role } = req.body;
