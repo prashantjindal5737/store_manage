@@ -23,6 +23,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+const PORT = process.env.PORT || 5002;
+
 db.connect(err => {
   if (err) {
     console.error("DB connection failed:", err);
@@ -30,5 +32,14 @@ db.connect(err => {
   }
   console.log("MySQL Connected");
 
-  app.listen(5002, () => console.log("Server running on http://localhost:5002"));
+  const server = app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+
+  server.on("error", err => {
+    if (err.code === "EADDRINUSE") {
+      console.error(`Port ${PORT} is already in use. Use a different port or stop the process using it.`);
+    } else {
+      console.error("Server error:", err);
+    }
+    process.exit(1);
+  });
 });
